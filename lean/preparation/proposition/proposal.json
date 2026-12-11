@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Construct a finite 2-arc-transitive digraph whose adjacency matrix is not diagonalizable over $\\mathbb{C}$.",
+      "id": "original-construction",
+      "lean_fragment": "  ∃ (n : ℕ) (arc : Fin n → Fin n → Prop),\n    let A : Matrix (Fin n) (Fin n) ℂ :=\n      open Classical in fun u v => if arc u v then 1 else 0\n    (∀ v, ¬ arc v v) ∧\n      (∃ x y z, arc x y ∧ arc y z) ∧\n      (∀ x₀ x₁ x₂ y₀ y₁ y₂,\n        arc x₀ x₁ → arc x₁ x₂ → arc y₀ y₁ → arc y₁ y₂ →\n        ∃ σ : Equiv.Perm (Fin n),\n          (∀ u v, arc (σ u) (σ v) ↔ arc u v) ∧\n            σ x₀ = y₀ ∧ σ x₁ = y₁ ∧ σ x₂ = y₂) ∧\n      ¬ (∃ (P : Matrix (Fin n) (Fin n) ℂ) (d : Fin n → ℂ),\n        IsUnit P ∧ A * P = P * Matrix.diagonal d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A digraph here is a finite vertex set $V$ with an irreflexive arc relation $\\to$. A 2-arc is a triple $(x_0,x_1,x_2)$ with $x_0\\to x_1$ and $x_1\\to x_2$. The set of 2-arcs is nonempty, and",
+      "id": "finite-loopless-and-nonempty",
+      "lean_fragment": "    (∀ v, ¬ arc v v) ∧\n      (∃ x y z, arc x y ∧ arc y z) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2-arc-transitivity means that for any two such triples a permutation of $V$ preserving arcs in both directions sends the first triple to the second coordinate by coordinate.",
+      "id": "two-arc-transitivity",
+      "lean_fragment": "      (∀ x₀ x₁ x₂ y₀ y₁ y₂,\n        arc x₀ x₁ → arc x₁ x₂ → arc y₀ y₁ → arc y₁ y₂ →\n        ∃ σ : Equiv.Perm (Fin n),\n          (∀ u v, arc (σ u) (σ v) ↔ arc u v) ∧\n            σ x₀ = y₀ ∧ σ x₁ = y₁ ∧ σ x₂ = y₂) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complex adjacency matrix has entry $1$ at $(u,v)$ if $u\\to v$ and entry $0$ otherwise.",
+      "id": "adjacency-matrix",
+      "lean_fragment": "    let A : Matrix (Fin n) (Fin n) ℂ :=\n      open Classical in fun u v => if arc u v then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is diagonalizable if $AP=PD$ for an invertible complex matrix $P$ and a complex diagonal matrix $D$.",
+      "id": "complex-adjacency-and-nondiagonalizable",
+      "lean_fragment": "      ¬ (∃ (P : Matrix (Fin n) (Fin n) ℂ) (d : Fin n → ℂ),\n        IsUnit P ∧ A * P = P * Matrix.diagonal d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7739b2193b998b6bbe7d51c44a20a1beb436c6b8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a finite loopless digraph whose automorphisms act transitively on a nonempty set of walks of length two and whose complex adjacency matrix is not diagonalizable.",
+      "credit": "László Babai posed the construction question in nineteen eighty-five. Yuxuan Li, Binzhou Xia, Sanming Zhou and Wenying Zhu gave an explicit affirmative construction and proof.",
+      "motivation": "Babai’s construction question asks whether symmetry on walks of length two can coexist with a complex adjacency matrix that lacks a basis of eigenvectors.",
+      "statement": "Construct a finite 2-arc-transitive digraph whose adjacency matrix is not diagonalizable over $\\mathbb{C}$.",
+      "title": "Babai’s construction problem for a non-diagonalizable 2-arc-transitive digraph"
+    },
+    "zh": {
+      "contribution": "形式命题要求构造一个有限无自环的有向图。其长度为二的有向游走集合非空，自同构在该集合上传递，且复邻接矩阵不可对角化。",
+      "credit": "László Babai 于一九八五年提出该构造问题。Yuxuan Li、Binzhou Xia、Sanming Zhou 和 Wenying Zhu 给出了明确的构造及肯定证明。",
+      "motivation": "Babai 的构造问题问有向图的自同构能否在长度为二的有向游走上传递，同时其复邻接矩阵没有由特征向量构成的基。",
+      "statement": "构造一个有限的 2 弧传递有向图，使其邻接矩阵在 $\\mathbb{C}$ 上不可对角化。",
+      "title": "Babai 的邻接矩阵不可对角化的 2 弧传递有向图构造问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-155644-AF22-BabaiProblem14NonDiagonalizableTwoArcTransitiveDigraph",
+  "review_scope": {
+    "boundary_cases": "The target explicitly rules out loops and requires a nonempty two-arc set, while allowing the first and third vertices of a 2-arc to coincide as the source definition permits.",
+    "correspondence": {
+      "conclusion": "The Lean target negates the existence of an invertible complex change-of-basis matrix and a diagonal matrix satisfying AP equal to PD.",
+      "correspondence": "Each substantive README condition has a direct Lean fragment, with adjacency entries represented by the if arc u v then 1 else 0 matrix definition.",
+      "definitions": "The README defines an irreflexive arc relation, a 2-arc, coordinatewise automorphism transitivity, the row-source adjacency convention, and diagonalizability through an invertible matrix and a diagonal matrix.",
+      "hypotheses": "The Lean target requires finite indexing by Fin n, no loops, and at least one directed 2-arc before imposing transitivity.",
+      "reviewer": "site-review-guzbleDkQr1uzISgsNtCCwQNMZUftzGHL7Rs_M_0zFs",
+      "scope": "The target captures the independently answerable first construction in Babai’s Problem 1.4. The second construction asks for a vertex-primitive digraph and has its own record.",
+      "source_statement": "The frozen statement expands Babai’s concise request for a non-diagonalizable 2-arc-transitive digraph into a finite digraph with its adjacency matrix specified over the complex numbers."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and uses Matrix, Matrix.diagonal, Equiv.Perm, IsUnit, and complex scalar types exactly in the displayed target.",
+    "domains": "The vertex type is finite and encoded as Fin n, the arc relation is Prop-valued, and the adjacency matrix is over the complex numbers.",
+    "nonvacuity": "The existential two-arc conjunct prevents the transitivity implication from being vacuous and matches the stated nonempty 2-arc assumption.",
+    "preparer": "site-publication-7739b2193b998b6bbe7d51c44a20a1beb436c6b8",
+    "reviewer": "site-review-guzbleDkQr1uzISgsNtCCwQNMZUftzGHL7Rs_M_0zFs",
+    "source_sha256": "cd9a0e8433c7df48f05ccd7360d88ae5c7c3ee972eb40b852ceb08b0759f3d27",
+    "target_digest": "9dbff9ad792fd048e61589389511d3b1951db03f031bc82b659dac66b1528793"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "László Babai"
+    ],
+    "locator": "Problem One point Four, first construction, quoted by Li, Xia, Zhou and Zhu as Problem One point One on journal page one hundred eighty-one.",
+    "path": "README.md",
+    "prior_credit": "László Babai posed the construction problem in 1985. Li, Xia, Zhou and Zhu solved it explicitly in Construction One point Two and Theorem One point Four.",
+    "revision": "7739b2193b998b6bbe7d51c44a20a1beb436c6b8",
+    "sha256": "cd9a0e8433c7df48f05ccd7360d88ae5c7c3ee972eb40b852ceb08b0759f3d27"
+  },
+  "source_digest": "cd9a0e8433c7df48f05ccd7360d88ae5c7c3ee972eb40b852ceb08b0759f3d27",
+  "sources": {
+    "README.md": {
+      "sha256": "cd9a0e8433c7df48f05ccd7360d88ae5c7c3ee972eb40b852ceb08b0759f3d27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (arc : Fin n → Fin n → Prop),\n    let A : Matrix (Fin n) (Fin n) ℂ :=\n      open Classical in fun u v => if arc u v then 1 else 0\n    (∀ v, ¬ arc v v) ∧\n      (∃ x y z, arc x y ∧ arc y z) ∧\n      (∀ x₀ x₁ x₂ y₀ y₁ y₂,\n        arc x₀ x₁ → arc x₁ x₂ → arc y₀ y₁ → arc y₁ y₂ →\n        ∃ σ : Equiv.Perm (Fin n),\n          (∀ u v, arc (σ u) (σ v) ↔ arc u v) ∧\n            σ x₀ = y₀ ∧ σ x₁ = y₁ ∧ σ x₂ = y₂) ∧\n      ¬ (∃ (P : Matrix (Fin n) (Fin n) ℂ) (d : Fin n → ℂ),\n        IsUnit P ∧ A * P = P * Matrix.diagonal d)\n",
+    "state": "preparing",
+    "target_digest": "9dbff9ad792fd048e61589389511d3b1951db03f031bc82b659dac66b1528793"
+  },
+  "target_id": "proposition"
+}
