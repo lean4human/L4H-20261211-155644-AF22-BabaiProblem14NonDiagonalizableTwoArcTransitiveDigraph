@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order is unprescribed. The graph conditions require at least one walk of length two, and no minimum order is asserted.",
+      "clause": "original-construction",
+      "conclusion": "The target concludes that the adjacency matrix cannot be diagonalized over the complex numbers by negating the AP equals PD witness.",
+      "definitions": "The source calls for a 2-arc-transitive digraph and the target encodes its finite vertex set as Fin n with an arc predicate.",
+      "dependencies": "The source statement and the entire Lean proposition anchor the existential construction and the conjunction of properties on the same graph.",
+      "hypotheses": "No hidden hypothesis is added to the construction request beyond the explicit finite digraph setting and the assumptions listed in the frozen definitions.",
+      "nonvacuity": "The separate existential two-arc conjunct ensures that the requested transitivity property applies to actual 2-arcs.",
+      "quantifiers": "An outer existential binds a natural number and a single arc relation, asking for a witness graph and imposing no uniqueness condition.",
+      "scope_and_credit": "This clause is Babai’s original construction problem. The later Li–Xia–Zhou–Zhu construction is recorded as prior solution credit and does not change the problem’s origin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulation does not impose distinctness of x, y, and z beyond what looplessness itself entails, matching the source definition.",
+      "clause": "finite-loopless-and-nonempty",
+      "conclusion": "These conditions establish the finite loopless digraph domain assumed by the source question.",
+      "definitions": "The relation on Fin n is the frozen arc predicate, and the target’s first conjunct is exactly irreflexivity.",
+      "dependencies": "The Lean fragment is taken verbatim from Target.lean and the definition wording is a contiguous excerpt from the frozen README.",
+      "hypotheses": "The nonempty 2-arc requirement is present as an existential conjunction of arc x y and arc y z.",
+      "nonvacuity": "The existential two-arc rules out vacuous transitivity. Theorem 3.3(b) gives the published nonempty witness outdegree two, so this convention preserves the published construction.",
+      "quantifiers": "The target universally excludes every loop and existentially supplies three vertices forming two consecutive arcs.",
+      "scope_and_credit": "This is a definition and hypothesis check for Babai’s same construction question, with no separate attribution or extra subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated first and third vertices remain allowed exactly as in the source definition of a directed 2-arc.",
+      "clause": "two-arc-transitivity",
+      "conclusion": "The permutation maps all three coordinates of the first triple to the corresponding coordinates of the second triple.",
+      "definitions": "The permutation is Equiv.Perm (Fin n), and the biconditional requires preservation of every arc in both directions.",
+      "dependencies": "The frozen README and Lean fragment both put the two triples and their four arc hypotheses before the quantifier over a single automorphism.",
+      "hypotheses": "Both source and target triples are required to be 2-arcs through four arc hypotheses in the Lean implication.",
+      "nonvacuity": "The separate existential 2-arc condition means the universal transitivity clause concerns a nonempty set.",
+      "quantifiers": "The target universally quantifies over two triples and assumes both consecutive arc pairs before producing a permutation.",
+      "scope_and_credit": "This clause covers the original 2-arc-transitivity requirement. The cited solution theorem’s s equals 2 specialization addresses this same clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Irreflexivity forces zero diagonal entries. Arcs in opposite directions are represented in distinct off-diagonal entries.",
+      "clause": "adjacency-matrix",
+      "conclusion": "The resulting matrix is the adjacency matrix whose complex diagonalizability is tested by the final conjunct.",
+      "definitions": "The row is the arc source and the column is the arc target. The matrix assigns one to arcs and zero to other ordered pairs.",
+      "dependencies": "The let expression for A uses classical decidability to form entries from the proposition describing an arc.",
+      "hypotheses": "The indices are both of type Fin n and the scalar field is complex. Irreflexivity is a separate graph condition.",
+      "nonvacuity": "The graph must have a two-arc, so the matrix indexes an inhabited vertex set and has entries equal to one.",
+      "quantifiers": "The matrix is defined at every ordered pair of vertices, with its entries determined by the arc relation of the existential witness.",
+      "scope_and_credit": "The row-source convention agrees with Section One of the journal solution on page one hundred eighty and applies to Babai’s construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix is square over Fin n and the diagonal data has one complex value for each vertex, with no unstated real-field restriction.",
+      "clause": "complex-adjacency-and-nondiagonalizable",
+      "conclusion": "Right multiplication by the inverse of P identifies the displayed equation with similarity to the diagonal matrix. The negated existence is complex non-diagonalizability.",
+      "definitions": "An IsUnit matrix is invertible, and Matrix.diagonal d produces the complex diagonal matrix with diagonal d.",
+      "dependencies": "The terminal Lean conjunct uses the adjacency matrix defined for the same relation and the standard Mathlib square-matrix operations.",
+      "hypotheses": "The diagonalization witness requires IsUnit P and the matrix equation A * P = P * Matrix.diagonal d.",
+      "nonvacuity": "The non-diagonalizability claim is attached to the same finite graph already required to contain a 2-arc.",
+      "quantifiers": "The final negation excludes the joint existence of a complex matrix P and a complex function d giving diagonal entries.",
+      "scope_and_credit": "This is the conclusion of Babai’s original item. The published Li–Xia–Zhou–Zhu construction provides a written affirmative solution, but no frozen Lean Solution.lean is supplied.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "edee03df476c6068af84628b3ef2a373e52b843d7b1124a2340e310f3fa0c4f2",
+  "repository": "lean4human/L4H-20261211-155644-AF22-BabaiProblem14NonDiagonalizableTwoArcTransitiveDigraph",
+  "reviewer_operation": "site-review-guzbleDkQr1uzISgsNtCCwQNMZUftzGHL7Rs_M_0zFs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On journal page 181, Li, Xia, Zhou and Zhu quote Babai’s Problem 1.4 as Problem 1.1 and request two separate constructions. The frozen statement covers the first construction. Section One supplies the finite loopless digraph, walk and adjacency conventions. The five anchored clauses cover the outer existential, looplessness and a nonempty two-arc set, the automorphism quantifiers, the complex adjacency entries, and the failure of diagonalization. Construction 1.2 and Theorems 1.4 and 3.3 supply the affirmative witness under these conventions.",
+  "source_digest": "cd9a0e8433c7df48f05ccd7360d88ae5c7c3ee972eb40b852ceb08b0759f3d27",
+  "target_id": "proposition"
+}
