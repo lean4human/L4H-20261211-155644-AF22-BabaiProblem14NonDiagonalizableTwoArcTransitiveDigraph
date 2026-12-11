@@ -24,6 +24,30 @@
           "value": "这个构造给出一个有向图。其自同构在长度为二的有向游走上传递，其复邻接矩阵含有大小至少为二的 Jordan 块。"
         }
       },
+      "review": {
+        "boundary_cases": "The target explicitly rules out loops and requires a nonempty two-arc set, while allowing the first and third vertices of a 2-arc to coincide as the source definition permits.",
+        "correspondence": {
+          "conclusion": "The Lean target negates the existence of an invertible complex change-of-basis matrix and a diagonal matrix satisfying AP equal to PD.",
+          "correspondence": "Each substantive README condition has a direct Lean fragment, with adjacency entries represented by the if arc u v then 1 else 0 matrix definition.",
+          "definitions": "The README defines an irreflexive arc relation, a 2-arc, coordinatewise automorphism transitivity, the row-source adjacency convention, and diagonalizability through an invertible matrix and a diagonal matrix.",
+          "hypotheses": "The Lean target requires finite indexing by Fin n, no loops, and at least one directed 2-arc before imposing transitivity.",
+          "reviewer": "site-review-guzbleDkQr1uzISgsNtCCwQNMZUftzGHL7Rs_M_0zFs",
+          "scope": "The target captures the independently answerable first construction in Babai’s Problem 1.4. The second construction asks for a vertex-primitive digraph and has its own record.",
+          "source_statement": "The frozen statement expands Babai’s concise request for a non-diagonalizable 2-arc-transitive digraph into a finite digraph with its adjacency matrix specified over the complex numbers."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and uses Matrix, Matrix.diagonal, Equiv.Perm, IsUnit, and complex scalar types exactly in the displayed target.",
+        "domains": "The vertex type is finite and encoded as Fin n, the arc relation is Prop-valued, and the adjacency matrix is over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "9653c774e2f9d8c0de9d4bdad6cd2e4f66cb7f576851f9b656e1d01ef6581189",
+          "owner_pull_request": 1,
+          "proposal_sha256": "edee03df476c6068af84628b3ef2a373e52b843d7b1124a2340e310f3fa0c4f2"
+        },
+        "nonvacuity": "The existential two-arc conjunct prevents the transitivity implication from being vacuous and matches the stated nonempty 2-arc assumption.",
+        "preparer": "site-publication-7739b2193b998b6bbe7d51c44a20a1beb436c6b8",
+        "reviewer": "site-review-guzbleDkQr1uzISgsNtCCwQNMZUftzGHL7Rs_M_0zFs",
+        "source_sha256": "cd9a0e8433c7df48f05ccd7360d88ae5c7c3ee972eb40b852ceb08b0759f3d27",
+        "target_digest": "9dbff9ad792fd048e61589389511d3b1951db03f031bc82b659dac66b1528793"
+      },
       "source": {
         "authors": [
           "László Babai"
@@ -34,7 +58,7 @@
         "revision": "7739b2193b998b6bbe7d51c44a20a1beb436c6b8",
         "sha256": "cd9a0e8433c7df48f05ccd7360d88ae5c7c3ee972eb40b852ceb08b0759f3d27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9dbff9ad792fd048e61589389511d3b1951db03f031bc82b659dac66b1528793"
     }
   }
